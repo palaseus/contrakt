@@ -96,7 +96,7 @@ contrakt/
 
 ```bash
 # Clone the repository
-git clone https://github.com/contrakt/contrakt.git
+git clone https://github.com/palaseus/contrakt.git
 cd contrakt
 
 # Build the entire project
