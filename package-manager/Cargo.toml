@@ -1,0 +1,27 @@
+[package]
+name = "contrakt-package-manager"
+version.workspace = true
+edition.workspace = true
+
+[[bin]]
+name = "contrakt-pm"
+path = "src/main.rs"
+
+[dependencies]
+contrakt-runtime = { path = "../runtime" }
+contrakt-compiler = { path = "../compiler" }
+contrakt-sdk = { path = "../sdk" }
+contrakt-testing = { path = "../testing" }
+tokio = { workspace = true }
+serde = { workspace = true }
+serde_json = "1.0"
+anyhow = { workspace = true }
+thiserror = { workspace = true }
+uuid = { workspace = true }
+hex = { workspace = true }
+sha2 = { workspace = true }
+clap = { workspace = true }
+reqwest = { version = "0.11", features = ["json"] }
+tar = "0.4"
+flate2 = "1.0"
+git2 = "0.18"

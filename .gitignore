@@ -1,0 +1,279 @@
+# Contrakt - Language-Agnostic Smart Contract Platform
+# Comprehensive .gitignore for multi-language blockchain development
+
+# =============================================================================
+# RUST
+# =============================================================================
+/target/
+**/*.rs.bk
+Cargo.lock
+
+# =============================================================================
+# WEBASSEMBLY
+# =============================================================================
+*.wasm
+*.wat
+*.wast
+*.ll
+*.bc
+
+# =============================================================================
+# GO
+# =============================================================================
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+go.work
+
+# =============================================================================
+# PYTHON
+# =============================================================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+*.egg-info/
+dist/
+build/
+
+# =============================================================================
+# C/C++
+# =============================================================================
+*.o
+*.a
+*.so
+*.dylib
+*.dll
+*.exe
+*.out
+*.app
+
+# CMake
+CMakeCache.txt
+CMakeFiles/
+CMakeScripts/
+Testing/
+Makefile
+cmake_install.cmake
+install_manifest.txt
+compile_commands.json
+CTestTestfile.cmake
+_deps
+
+# =============================================================================
+# BLOCKCHAIN & CONTRACT ARTIFACTS
+# =============================================================================
+# Contract compilation artifacts
+contracts/artifacts/
+contracts/cache/
+contracts/typechain/
+contracts/build/
+
+# Blockchain node data
+.contrakt/
+.contrakt-node/
+node-data/
+chain-data/
+keystore/
+geth/
+parity/
+.ipfs/
+
+# Keys and secrets
+*.key
+*.pem
+*.p12
+*.pfx
+*.jks
+*.keystore
+secrets/
+keys/
+
+# =============================================================================
+# DEVELOPMENT TOOLS
+# =============================================================================
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Editor directories and files
+.vscode/settings.json
+.vscode/launch.json
+.vscode/extensions.json
+.idea/workspace.xml
+.idea/tasks.xml
+.idea/dictionaries
+.idea/shelf
+
+# =============================================================================
+# ENVIRONMENT & CONFIGURATION
+# =============================================================================
+# Environment variables
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# =============================================================================
+# LOGS & DEBUGGING
+# =============================================================================
+*.log
+logs/
+debug/
+trace/
+*.prof
+*.pprof
+perf.data*
+*.dmp
+*.hprof
+
+# =============================================================================
+# TESTING & COVERAGE
+# =============================================================================
+test-results/
+coverage/
+.nyc_output
+lcov.info
+*.lcov
+coverage.xml
+coverage.json
+junit.xml
+test-output/
+
+# =============================================================================
+# BUILD ARTIFACTS
+# =============================================================================
+dist/
+build/
+out/
+cache/
+artifacts/
+generated/
+auto-generated/
+*.generated.*
+
+# =============================================================================
+# DATABASES
+# =============================================================================
+*.db
+*.sqlite
+*.sqlite3
+
+# =============================================================================
+# TEMPORARY FILES
+# =============================================================================
+tmp/
+temp/
+.tmp/
+.temp/
+*.tmp
+*.temp
+*.bak
+*.backup
+*.old
+
+# =============================================================================
+# PACKAGE MANAGERS
+# =============================================================================
+# Node.js
+node_modules/
+.npm
+.node_repl_history
+*.tgz
+.yarn-integrity
+package-lock.json
+yarn.lock
+
+# =============================================================================
+# DOCUMENTATION
+# =============================================================================
+docs/_build/
+site/
+_book/
+
+# =============================================================================
+# OPERATING SYSTEM
+# =============================================================================
+# macOS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+
+# Windows
+ehthumbs.db
+Thumbs.db
+Desktop.ini
+
+# Linux
+*~
+
+# =============================================================================
+# ARCHIVES
+# =============================================================================
+*.zip
+*.tar.gz
+*.tar.bz2
+*.rar
+*.7z
+
+# =============================================================================
+# LARGE BINARY FILES
+# =============================================================================
+*.bin
+*.exe
+*.dll
+*.so
+*.dylib
+*.app
+*.deb
+*.rpm
+*.msi
+*.dmg
+*.pkg
+
+# =============================================================================
+# CONTRACT TESTING ARTIFACTS
+# =============================================================================
+test-contracts/*.json
+test-contracts/*.wasm
+test-contracts/*.wat
+test-contracts/artifacts/
+test-contracts/cache/
+test-contracts/build/
+
+# =============================================================================
+# RUNTIME DATA
+# =============================================================================
+pids
+*.pid
+*.seed
+*.pid.lock
+
+# =============================================================================
+# PERFORMANCE PROFILING
+# =============================================================================
+*.prof
+*.pprof
+perf.data*
+flamegraph.svg

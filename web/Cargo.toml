@@ -1,0 +1,22 @@
+[package]
+name = "contrakt-web"
+version.workspace = true
+edition.workspace = true
+
+[[bin]]
+name = "contrakt-web"
+path = "src/main.rs"
+
+[dependencies]
+contrakt-runtime = { path = "../runtime" }
+contrakt-compiler = { path = "../compiler" }
+contrakt-network = { path = "../network" }
+tokio = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+anyhow = { workspace = true }
+thiserror = { workspace = true }
+warp = "0.3"
+uuid = { workspace = true }
+hex = { workspace = true }
+sha2 = { workspace = true }

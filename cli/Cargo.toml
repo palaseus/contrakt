@@ -1,0 +1,20 @@
+[package]
+name = "contrakt-cli"
+version.workspace = true
+edition.workspace = true
+
+[[bin]]
+name = "playground"
+path = "src/main.rs"
+
+[dependencies]
+contrakt-runtime = { path = "../runtime" }
+contrakt-compiler = { path = "../compiler" }
+contrakt-network = { path = "../network" }
+uuid = { workspace = true }
+clap = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+anyhow = { workspace = true }
+thiserror = { workspace = true }
+tokio = { workspace = true }

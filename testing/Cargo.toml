@@ -1,0 +1,23 @@
+[package]
+name = "contrakt-testing"
+version.workspace = true
+edition.workspace = true
+
+[[bin]]
+name = "contrakt-test"
+path = "src/main.rs"
+
+[dependencies]
+contrakt-runtime = { path = "../runtime" }
+contrakt-compiler = { path = "../compiler" }
+contrakt-sdk = { path = "../sdk" }
+contrakt-network = { path = "../network" }
+tokio = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+anyhow = { workspace = true }
+thiserror = { workspace = true }
+uuid = { workspace = true }
+hex = { workspace = true }
+sha2 = { workspace = true }
+clap = { workspace = true }

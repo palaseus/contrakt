@@ -1,0 +1,23 @@
+[package]
+name = "contrakt-developer-portal"
+version.workspace = true
+edition.workspace = true
+
+[[bin]]
+name = "contrakt-portal"
+path = "src/main.rs"
+
+[dependencies]
+tokio = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+anyhow = { workspace = true }
+thiserror = { workspace = true }
+uuid = { workspace = true }
+hex = { workspace = true }
+sha2 = { workspace = true }
+chrono = { workspace = true }
+clap = { workspace = true }
+warp = { workspace = true }
+contrakt-runtime = { path = "../runtime" }
+contrakt-flagship-contracts = { path = "../flagship-contracts" }

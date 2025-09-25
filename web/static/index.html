@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contrakt IDE - Multi-Language Smart Contract Platform</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/codemirror.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/theme/monokai.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <h1>🚀 Contrakt IDE</h1>
+                <p>Multi-Language Smart Contract Platform</p>
+            </div>
+            <nav class="nav">
+                <button class="nav-btn active" data-tab="ide">IDE</button>
+                <button class="nav-btn" data-tab="explorer">Explorer</button>
+                <button class="nav-btn" data-tab="network">Network</button>
+            </nav>
+        </header>
+
+        <!-- IDE Tab -->
+        <div id="ide" class="tab-content active">
+            <div class="ide-container">
+                <!-- Language Selection -->
+                <div class="toolbar">
+                    <div class="language-selector">
+                        <label for="language">Language:</label>
+                        <select id="language">
+                            <option value="rust">Rust</option>
+                            <option value="go">Go</option>
+                            <option value="python" disabled>Python (Coming Soon)</option>
+                            <option value="cpp" disabled>C++ (Coming Soon)</option>
+                        </select>
+                    </div>
+                    <div class="actions">
+                        <button id="compile-btn" class="btn btn-primary">Compile</button>
+                        <button id="deploy-btn" class="btn btn-success" disabled>Deploy</button>
+                        <button id="save-btn" class="btn btn-secondary">Save</button>
+                    </div>
+                </div>
+
+                <!-- Code Editor -->
+                <div class="editor-container">
+                    <div class="editor-header">
+                        <span>Contract Source</span>
+                        <div class="editor-actions">
+                            <button id="new-file" class="btn btn-sm">New</button>
+                            <button id="load-file" class="btn btn-sm">Load</button>
+                        </div>
+                    </div>
+                    <textarea id="code-editor" placeholder="// Write your smart contract here..."></textarea>
+                </div>
+
+                <!-- Output Panel -->
+                <div class="output-container">
+                    <div class="output-tabs">
+                        <button class="output-tab active" data-output="compilation">Compilation</button>
+                        <button class="output-tab" data-output="deployment">Deployment</button>
+                        <button class="output-tab" data-output="interaction">Interaction</button>
+                    </div>
+                    <div class="output-content">
+                        <div id="compilation-output" class="output-panel active">
+                            <pre id="compilation-log">Ready to compile...</pre>
+                        </div>
+                        <div id="deployment-output" class="output-panel">
+                            <div class="deployment-info">
+                                <h3>Contract Deployment</h3>
+                                <div class="form-group">
+                                    <label for="contract-address">Contract Address:</label>
+                                    <input type="text" id="contract-address" placeholder="0x..." value="">
+                                </div>
+                                <div class="deployment-status">
+                                    <span id="deployment-status">Not deployed</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="interaction-output" class="output-panel">
+                            <div class="interaction-panel">
+                                <h3>Contract Interaction</h3>
+                                <div class="function-calls">
+                                    <div class="form-group">
+                                        <label for="function-name">Function:</label>
+                                        <select id="function-name">
+                                            <option value="">Select function...</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="function-args">Arguments (JSON):</label>
+                                        <textarea id="function-args" placeholder='{"arg1": "value1"}'></textarea>
+                                    </div>
+                                    <button id="call-function" class="btn btn-primary">Call Function</button>
+                                </div>
+                                <div class="call-result">
+                                    <h4>Result:</h4>
+                                    <pre id="function-result">No function called yet...</pre>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Explorer Tab -->
+        <div id="explorer" class="tab-content">
+            <div class="explorer-container">
+                <div class="explorer-header">
+                    <h2>Blockchain Explorer</h2>
+                    <div class="explorer-actions">
+                        <button id="refresh-explorer" class="btn btn-primary">Refresh</button>
+                    </div>
+                </div>
+
+                <!-- Contracts Section -->
+                <div class="explorer-section">
+                    <h3>Deployed Contracts</h3>
+                    <div id="contracts-list" class="contracts-grid">
+                        <!-- Contracts will be loaded here -->
+                    </div>
+                </div>
+
+                <!-- Events Section -->
+                <div class="explorer-section">
+                    <h3>Recent Events</h3>
+                    <div id="events-list" class="events-list">
+                        <!-- Events will be loaded here -->
+                    </div>
+                </div>
+
+                <!-- Network Stats -->
+                <div class="explorer-section">
+                    <h3>Network Statistics</h3>
+                    <div id="network-stats" class="stats-grid">
+                        <div class="stat-item">
+                            <span class="stat-label">Total Contracts:</span>
+                            <span class="stat-value" id="total-contracts">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Total Events:</span>
+                            <span class="stat-value" id="total-events">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Network Status:</span>
+                            <span class="stat-value" id="network-status">Connected</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Network Tab -->
+        <div id="network" class="tab-content">
+            <div class="network-container">
+                <div class="network-header">
+                    <h2>Network Dashboard</h2>
+                    <div class="network-actions">
+                        <button id="start-node" class="btn btn-success">Start Node</button>
+                        <button id="stop-node" class="btn btn-danger">Stop Node</button>
+                    </div>
+                </div>
+
+                <!-- Node Configuration -->
+                <div class="network-section">
+                    <h3>Node Configuration</h3>
+                    <div class="config-form">
+                        <div class="form-group">
+                            <label for="node-id">Node ID:</label>
+                            <input type="text" id="node-id" placeholder="Auto-generated">
+                        </div>
+                        <div class="form-group">
+                            <label for="listen-address">Listen Address:</label>
+                            <input type="text" id="listen-address" value="/ip4/127.0.0.1/tcp/0">
+                        </div>
+                        <div class="form-group">
+                            <label for="bootstrap-peers">Bootstrap Peers:</label>
+                            <textarea id="bootstrap-peers" placeholder="Enter peer addresses, one per line"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>
+                                <input type="checkbox" id="validator-mode"> Enable Validator Mode
+                            </label>
+                        </div>
+                        <div class="form-group">
+                            <label for="block-time">Block Time (seconds):</label>
+                            <input type="number" id="block-time" value="10" min="1" max="60">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Network Status -->
+                <div class="network-section">
+                    <h3>Network Status</h3>
+                    <div id="network-status" class="status-panel">
+                        <div class="status-item">
+                            <span class="status-label">Node Status:</span>
+                            <span class="status-value" id="node-status">Stopped</span>
+                        </div>
+                        <div class="status-item">
+                            <span class="status-label">Connected Peers:</span>
+                            <span class="status-value" id="connected-peers">0</span>
+                        </div>
+                        <div class="status-item">
+                            <span class="status-label">Consensus Status:</span>
+                            <span class="status-value" id="consensus-status">Inactive</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/codemirror.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/mode/rust/rust.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/mode/go/go.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/mode/python/python.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/mode/clike/clike.min.js"></script>
+    <script src="/js/app.js"></script>
+</body>
+</html>

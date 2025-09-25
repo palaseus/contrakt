@@ -1,0 +1,37 @@
+[package]
+name = "contrakt-flagship-contracts"
+version.workspace = true
+edition.workspace = true
+
+[[bin]]
+name = "contrakt-token"
+path = "src/token/main.rs"
+
+[[bin]]
+name = "contrakt-dao"
+path = "src/dao/main.rs"
+
+[[bin]]
+name = "contrakt-defi"
+path = "src/defi/main.rs"
+
+[[bin]]
+name = "contrakt-game"
+path = "src/game/main.rs"
+
+[dependencies]
+tokio = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+anyhow = { workspace = true }
+thiserror = { workspace = true }
+uuid = { workspace = true }
+hex = { workspace = true }
+sha2 = { workspace = true }
+sha3 = { workspace = true }
+blake2 = { workspace = true }
+ed25519-dalek = { workspace = true }
+chrono = { workspace = true }
+clap = { workspace = true }
+contrakt-runtime = { path = "../runtime" }
+contrakt-sdk = { path = "../sdk" }

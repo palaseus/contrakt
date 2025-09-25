@@ -1,0 +1,63 @@
+[workspace]
+resolver = "2"
+members = [
+    "runtime",
+    "compiler",
+    "compiler/python",
+    "compiler/cpp",
+    "cli",
+    "sdk",
+    "network",
+    "web",
+    "testing",
+    "package-manager",
+    "consensus",
+    "debugger",
+    "interoperability",
+    "mempool",
+    "flagship-contracts",
+    "security",
+    "stress-testing",
+    "developer-portal"
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+authors = ["Smart Contract Playground Team"]
+license = "MIT"
+
+[workspace.dependencies]
+wasmtime = "15.0"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+tokio = { version = "1.0", features = ["full"] }
+anyhow = "1.0"
+thiserror = "1.0"
+clap = { version = "4.0", features = ["derive"] }
+hex = "0.4"
+sha2 = "0.10"
+uuid = { version = "1.0", features = ["v4"] }
+libp2p = "0.54"
+async-std = { version = "1.0", features = ["attributes"] }
+futures = "0.3"
+rand = "0.8"
+ed25519-dalek = "2.0"
+warp = "0.3"
+reqwest = "0.11"
+tar = "0.4"
+flate2 = "1.0"
+git2 = "0.18"
+sha3 = "0.10"
+blake2 = "0.10"
+ripemd = "0.1"
+pbkdf2 = "0.12"
+wasmparser = "0.110"
+wasmprinter = "0.2"
+async-trait = "0.1"
+chrono = { version = "0.4", features = ["serde"] }
+crossbeam = "0.8"
+dashmap = "5.5"
+parking_lot = "0.12"
+tracing = "0.1"
+tracing-subscriber = "0.3"

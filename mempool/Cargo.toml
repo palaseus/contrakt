@@ -1,0 +1,28 @@
+[package]
+name = "contrakt-mempool"
+version.workspace = true
+edition.workspace = true
+
+[[bin]]
+name = "contrakt-mempool"
+path = "src/main.rs"
+
+[dependencies]
+tokio = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+anyhow = { workspace = true }
+thiserror = { workspace = true }
+uuid = { workspace = true }
+hex = { workspace = true }
+sha2 = { workspace = true }
+chrono = { workspace = true }
+clap = { workspace = true }
+crossbeam = { workspace = true }
+dashmap = { workspace = true }
+parking_lot = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+contrakt-runtime = { path = "../runtime" }
+contrakt-network = { path = "../network" }
+rand = { workspace = true }

@@ -1,0 +1,23 @@
+[package]
+name = "contrakt-debugger"
+version.workspace = true
+edition.workspace = true
+
+[[bin]]
+name = "contrakt-debug"
+path = "src/main.rs"
+
+[dependencies]
+contrakt-runtime = { path = "../runtime" }
+contrakt-compiler = { path = "../compiler" }
+contrakt-sdk = { path = "../sdk" }
+tokio = { workspace = true }
+serde = { workspace = true }
+serde_json = "1.0"
+anyhow = { workspace = true }
+thiserror = { workspace = true }
+uuid = { workspace = true }
+hex = { workspace = true }
+sha2 = { workspace = true }
+clap = { workspace = true }
+wasmtime = { workspace = true }

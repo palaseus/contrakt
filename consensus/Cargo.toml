@@ -1,0 +1,18 @@
+[package]
+name = "contrakt-consensus"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+contrakt-runtime = { path = "../runtime" }
+contrakt-network = { path = "../network" }
+tokio = { workspace = true }
+serde = { workspace = true }
+serde_json = "1.0"
+anyhow = { workspace = true }
+thiserror = { workspace = true }
+uuid = { workspace = true }
+hex = { workspace = true }
+sha2 = { workspace = true }
+rand = { workspace = true }
+ed25519-dalek = { workspace = true }
